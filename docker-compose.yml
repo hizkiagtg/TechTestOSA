@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    container_name: fastapi-assets
+    ports:
+      - "8001:8000"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      SECRET_KEY: "super_secret_key_here"
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7
+    container_name: redis-db
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
